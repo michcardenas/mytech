@@ -44,6 +44,13 @@
     $fechaEmision = now();
     $fechaVence = $esRecurrente ? $periodo->copy()->endOfMonth() : now()->addDays(15);
 
+    // Estado de pago del documento: lo pasa el admin al imprimir ($estadoPago) o, si no
+    // viene (p. ej. vista desde el portal del cliente), se deriva del saldo (saldo 0 = Pagada).
+    $saldoDoc = max((float) $project->precio - (float) $project->payments->sum('monto'), 0);
+    $estadoPagoVal = ($estadoPago ?? null) ?: ($saldoDoc <= 0 ? 'pagada' : 'pendiente');
+    $estadoPagoLabel = $estadoPagoVal === 'pagada' ? 'Pagada' : 'Pendiente';
+    $estadoPagoColor = $estadoPagoVal === 'pagada' ? '#16A34A' : '#C2410C';
+
     // Datos del cliente (empresa si tiene, si no nombre de persona)
     $client = $project->client;
     $nombreEmpresa = $client?->empresa ?: $project->cliente_nombre;
@@ -360,7 +367,7 @@
         </div>
         <div class="meta-item">
             <div class="lbl">Estado</div>
-            <div class="val" style="color:#C2410C;">Pendiente</div>
+            <div class="val" style="color:{{ $estadoPagoColor }};">{{ $estadoPagoLabel }}</div>
         </div>
     </div>
 

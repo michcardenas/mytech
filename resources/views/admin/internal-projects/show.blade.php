@@ -1442,6 +1442,16 @@
                     </label>
                 </div>
 
+                <label style="font-size:.72rem; text-transform:uppercase; letter-spacing:.03em; color:#94A3B8; font-weight:700; display:block; margin:1.1rem 0 .5rem;">Estado de pago (sale en el documento)</label>
+                <div style="display:flex; gap:.55rem;">
+                    <label class="cc-estado-opt" style="flex:1; display:flex; align-items:center; justify-content:center; gap:.4rem; padding:.55rem; border:1.5px solid #E2E8F0; border-radius:10px; cursor:pointer; font-size:.85rem; font-weight:600;">
+                        <input type="radio" name="cc-estado" value="pendiente" {{ $saldoActual > 0 ? 'checked' : '' }} style="accent-color:#C2410C;"> Pendiente
+                    </label>
+                    <label class="cc-estado-opt" style="flex:1; display:flex; align-items:center; justify-content:center; gap:.4rem; padding:.55rem; border:1.5px solid #E2E8F0; border-radius:10px; cursor:pointer; font-size:.85rem; font-weight:600;">
+                        <input type="radio" name="cc-estado" value="pagada" {{ $saldoActual <= 0 ? 'checked' : '' }} style="accent-color:#16A34A;"> Pagada
+                    </label>
+                </div>
+
                 <label style="display:flex; align-items:center; gap:.5rem; margin-top:1.1rem; padding:.7rem .85rem; background:#EFF6FF; border:1px solid #BFDBFE; border-radius:10px; cursor:pointer;">
                     <input type="checkbox" id="cc-visible" style="width:18px; height:18px; accent-color:#2563EB;">
                     <span style="font-size:.85rem; color:#1E40AF; font-weight:600;"><i class="fas fa-eye"></i> Publicar visible para el cliente en su portal</span>
@@ -1475,13 +1485,16 @@
         if (tipo === 'valor') valor = document.getElementById('cc-valor').value || '0';
         const mesEl = document.getElementById('cc-mes');
         const mes = mesEl ? mesEl.value : '';
-        return { tipo, valor, mes };
+        const estadoEl = document.querySelector('input[name="cc-estado"]:checked');
+        const estado = estadoEl ? estadoEl.value : 'pendiente';
+        return { tipo, valor, mes, estado };
     }
     function ccVer() {
-        const { tipo, valor, mes } = ccParams();
+        const { tipo, valor, mes, estado } = ccParams();
         const p = new URLSearchParams({ tipo });
         if (valor) p.set('valor', valor);
         if (mes) p.set('mes', mes);
+        if (estado) p.set('estado', estado);
         window.open('{{ $ccUrl }}?' + p.toString(), '_blank');
     }
     function ccPublicar() {
@@ -1497,5 +1510,12 @@
         document.querySelectorAll('.cc-opt').forEach(o => o.style.borderColor = '#E2E8F0');
         r.closest('.cc-opt').style.borderColor = '#2563EB';
     }));
+    // Resalta el estado de pago seleccionado (verde Pagada / naranja Pendiente)
+    function ccPintarEstado(r) {
+        document.querySelectorAll('.cc-estado-opt').forEach(o => o.style.borderColor = '#E2E8F0');
+        if (r) r.closest('.cc-estado-opt').style.borderColor = r.value === 'pagada' ? '#16A34A' : '#C2410C';
+    }
+    document.querySelectorAll('input[name="cc-estado"]').forEach(r => r.addEventListener('change', () => ccPintarEstado(r)));
+    ccPintarEstado(document.querySelector('input[name="cc-estado"]:checked'));
 </script>
 @endsection

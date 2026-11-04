@@ -1883,6 +1883,13 @@ class InternalProjectController extends Controller
                 ->with('error', 'El monto a cobrar debe ser mayor a cero.');
         }
 
+        // Estado de pago que se muestra en el documento. Lo elige el admin al imprimir
+        // (?estado=pagada|pendiente); si no viene, se deriva del saldo del proyecto.
+        $estadoPago = $request->get('estado');
+        $estadoPago = in_array($estadoPago, ['pagada', 'pendiente'], true)
+            ? $estadoPago
+            : ($saldo <= 0 ? 'pagada' : 'pendiente');
+
         return view('admin.internal-projects.cuenta-cobro', [
             'project' => $internal_project,
             'monto' => $monto,
@@ -1890,6 +1897,7 @@ class InternalProjectController extends Controller
             'esRecurrente' => $esRecurrente,
             'tipoCobro' => $tipo,
             'pctCobro' => $tipo === 'porcentaje' ? $valorParam : null,
+            'estadoPago' => $estadoPago,
         ]);
     }
 
