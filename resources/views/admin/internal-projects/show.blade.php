@@ -411,6 +411,7 @@
             @endif
             <button class="tab-btn" data-tab="dinero"><i class="fas fa-wallet"></i> Dinero <span class="tab-count">{{ $totalDinero }}</span></button>
             <button class="tab-btn" data-tab="archivos"><i class="fas fa-paperclip"></i> Archivos <span class="tab-count">{{ $project->files->count() }}</span></button>
+            <button class="tab-btn" data-tab="entrega"><i class="fas fa-clipboard-check"></i> Entrega <span class="tab-count">{{ $project->feedbacks->count() }}</span></button>
             <button class="tab-btn" data-tab="notas"><i class="fas fa-sticky-note"></i> Notas</button>
         </div>
 
@@ -1044,15 +1045,50 @@
 
         {{-- TAB: ARCHIVOS --}}
         <div class="tab-content" id="tab-archivos">
+            {{-- Switch: mostrar el seguimiento (avance por modulos) en el portal del cliente --}}
+            <div class="add-form-card" style="border-left:4px solid #2563EB; margin-bottom:1rem;">
+                <form action="{{ route('admin.internal-projects.seguimiento.toggle', $project) }}" method="POST">
+                    @csrf @method('PUT')
+                    <input type="hidden" name="mostrar_seguimiento_cliente" value="0">
+                    <label style="display:flex; align-items:flex-start; gap:.75rem; cursor:pointer; margin:0;">
+                        <input type="checkbox" name="mostrar_seguimiento_cliente" value="1"
+                               {{ $project->mostrar_seguimiento_cliente ? 'checked' : '' }}
+                               onchange="this.form.submit()"
+                               style="width:18px; height:18px; margin-top:.15rem; cursor:pointer; flex-shrink:0;">
+                        <span>
+                            <strong><i class="fas fa-diagram-project" style="color:#2563EB;"></i> Mostrar seguimiento al cliente</strong>
+                            @if($project->mostrar_seguimiento_cliente)
+                                <span style="margin-left:.4rem; font-size:.68rem; font-weight:700; color:#166534; background:#DCFCE7; padding:.1rem .5rem; border-radius:999px;">ACTIVO</span>
+                            @endif
+                            <br>
+                            <small style="color:#64748b;">Si está activo, el cliente ve en su portal el avance por módulos (áreas y tareas del tablero) de este proyecto. El % se calcula con las tareas marcadas como «Hecho».</small>
+                        </span>
+                    </label>
+                </form>
+            </div>
+
             @if($project->files->count() > 0)
                 <ul class="item-list">
                     @foreach($project->files as $file)
                         <li class="item-row">
                             <i class="fas {{ $file->icono }} file-icon"></i>
                             <div class="item-info">
-                                <div class="item-primary">{{ $file->nombre }}</div>
+                                <div class="item-primary">
+                                    {{ $file->nombre }}
+                                    @if($file->visible_cliente)
+                                        <span style="margin-left:.4rem; font-size:.68rem; font-weight:700; color:#166534; background:#DCFCE7; padding:.1rem .5rem; border-radius:999px;"><i class="fas fa-eye"></i> Visible al cliente</span>
+                                    @endif
+                                </div>
                                 <div class="item-secondary">{{ $file->tamano_formateado }} &middot; {{ Str::afterLast($file->archivo, '.') }}</div>
                             </div>
+                            <form action="{{ route('admin.internal-projects.files.visible', [$project, $file]) }}" method="POST" style="margin:0;">
+                                @csrf @method('PUT')
+                                <button type="submit" class="file-download"
+                                        style="background:{{ $file->visible_cliente ? '#FEF3C7' : '#EFF6FF' }}; color:{{ $file->visible_cliente ? '#92400E' : '#1D4ED8' }}; border:none; cursor:pointer;"
+                                        title="{{ $file->visible_cliente ? 'Ocultar al cliente' : 'Mostrar al cliente' }}">
+                                    <i class="fas {{ $file->visible_cliente ? 'fa-eye-slash' : 'fa-eye' }}"></i> {{ $file->visible_cliente ? 'Ocultar' : 'Mostrar' }}
+                                </button>
+                            </form>
                             <a href="{{ Storage::url($file->archivo) }}" target="_blank" class="file-download"><i class="fas fa-download"></i> Abrir</a>
                             <form action="{{ route('admin.internal-projects.files.destroy', [$project, $file]) }}" method="POST" onsubmit="return confirm('Eliminar este archivo?');">
                                 @csrf @method('DELETE')
@@ -1070,9 +1106,135 @@
                 <form action="{{ route('admin.internal-projects.files.store', $project) }}" method="POST" enctype="multipart/form-data">
                     @csrf
                     <div class="add-row">
-                        <div class="add-field"><label>Nombre *</label><input type="text" name="nombre" required placeholder="Ej: Cotizacion, Plan de trabajo"></div>
+                        <div class="add-field"><label>Nombre *</label><input type="text" name="nombre" required placeholder="Ej: Contrato, Plan de trabajo"></div>
                         <div class="add-field" style="grid-column: span 2;"><label>Archivo * (max 20MB)</label><input type="file" name="archivo" required></div>
                         <div class="add-field"><button type="submit" class="btn-add"><i class="fas fa-upload"></i> Subir</button></div>
+                    </div>
+                    <div class="add-row" style="margin-top:.6rem;">
+                        <div class="add-field" style="grid-column: span 4;">
+                            <label style="display:flex; align-items:center; gap:.5rem; cursor:pointer; font-weight:500;">
+                                <input type="checkbox" name="visible_cliente" value="1" style="width:16px; height:16px;">
+                                <span><i class="fas fa-eye" style="color:#16A34A;"></i> Mostrar este archivo al cliente en su portal (ej. el contrato)</span>
+                            </label>
+                        </div>
+                    </div>
+                </form>
+            </div>
+        </div>
+
+        {{-- TAB: ENTREGA / FEEDBACK --}}
+        <div class="tab-content" id="tab-entrega">
+            @php
+                $fbEstados = \App\Models\ProjectFeedback::ESTADOS;
+                $avanceProy = $project->avance;
+            @endphp
+
+            <div class="add-form-card" style="border-left:4px solid {{ $project->listo_para_entrega ? '#16A34A' : '#2563EB' }}; margin-bottom:1rem;">
+                <div style="display:flex; align-items:center; justify-content:space-between; gap:1rem; flex-wrap:wrap;">
+                    <div>
+                        <strong style="font-size:1rem;">
+                            <i class="fas fa-clipboard-check" style="color:{{ $project->listo_para_entrega ? '#16A34A' : '#2563EB' }};"></i>
+                            Estado de entrega
+                        </strong>
+                        <div style="font-size:.85rem; color:#64748b; margin-top:.3rem;">
+                            Avance: <strong>{{ $avanceProy }}%</strong> &middot; Detalles pendientes: <strong>{{ $project->feedback_pendientes }}</strong>
+                        </div>
+                    </div>
+                    @if($project->estado === 'completado')
+                        <span style="font-weight:700; color:#166534; background:#DCFCE7; padding:.4rem .9rem; border-radius:999px;"><i class="fas fa-check-circle"></i> Entregado</span>
+                    @elseif($project->listo_para_entrega)
+                        <form action="{{ route('admin.internal-projects.entregar', $project) }}" method="POST" onsubmit="return confirm('¿Marcar este proyecto como entregado?');">
+                            @csrf @method('PUT')
+                            <button type="submit" class="btn-add btn-add-success"><i class="fas fa-flag-checkered"></i> Marcar como entregado</button>
+                        </form>
+                    @else
+                        <span style="font-weight:600; color:#92400E; background:#FEF3C7; padding:.4rem .9rem; border-radius:999px;"><i class="fas fa-hourglass-half"></i> Faltan detalles / avance</span>
+                    @endif
+                </div>
+            </div>
+
+            @if($project->feedbacks->count() > 0)
+                <ul class="item-list">
+                    @foreach($project->feedbacks as $fb)
+                        @php
+                            $fe = $fbEstados[$fb->estado] ?? $fbEstados['pendiente'];
+                            $ft = \App\Models\ProjectFeedback::TIPOS[$fb->tipo] ?? \App\Models\ProjectFeedback::TIPOS['falta'];
+                        @endphp
+                        <li class="item-row" style="align-items:flex-start;">
+                            <i class="fas {{ $ft['icon'] }}" style="color:{{ $ft['color'] }}; margin-top:.25rem;"></i>
+                            <div class="item-info">
+                                <div class="item-primary">
+                                    <span style="font-size:.64rem; font-weight:800; color:{{ $ft['color'] }}; background:{{ $ft['bg'] }}; padding:.1rem .5rem; border-radius:999px; margin-right:.35rem;">{{ $ft['label'] }}</span>
+                                    {{ $fb->texto }}
+                                </div>
+                                <div class="item-secondary">{{ $fb->autor === 'cliente' ? 'Reportado por el cliente' : 'MyTech' }} &middot; {{ $fb->created_at->format('d/m/Y') }}</div>
+
+                                @if($fb->files->isNotEmpty())
+                                    <div style="display:flex; flex-wrap:wrap; gap:.5rem; margin-top:.5rem;">
+                                        @foreach($fb->files as $file)
+                                            <div style="position:relative;">
+                                                @if($file->es_imagen)
+                                                    <a href="{{ $file->url }}" target="_blank"><img src="{{ $file->url }}" alt="" style="width:64px; height:64px; object-fit:cover; border-radius:8px; border:1px solid #E5E7EB; display:block;"></a>
+                                                @elseif($file->es_video)
+                                                    <video src="{{ $file->url }}" controls preload="metadata" style="width:135px; border-radius:8px; background:#000;"></video>
+                                                @else
+                                                    <a href="{{ $file->url }}" target="_blank" style="display:inline-flex; align-items:center; gap:.35rem; padding:.45rem .6rem; background:#F8FAFC; border:1px solid #E5E7EB; border-radius:8px; font-size:.75rem; color:#334155; text-decoration:none;"><i class="fas {{ $file->icono }}"></i> {{ Str::limit($file->nombre, 18) }}</a>
+                                                @endif
+                                                <form action="{{ route('admin.internal-projects.feedback.files.destroy', [$project, $fb, $file]) }}" method="POST" onsubmit="return confirm('Eliminar esta evidencia?');" style="position:absolute; top:-7px; right:-7px; margin:0;">
+                                                    @csrf @method('DELETE')
+                                                    <button type="submit" title="Eliminar" style="width:19px; height:19px; border-radius:50%; border:none; background:#DC2626; color:#fff; font-size:.6rem; cursor:pointer; line-height:1; padding:0;"><i class="fas fa-times"></i></button>
+                                                </form>
+                                            </div>
+                                        @endforeach
+                                    </div>
+                                @endif
+
+                                <details style="margin-top:.5rem;">
+                                    <summary style="font-size:.74rem; color:#2563EB; cursor:pointer; font-weight:600;"><i class="fas fa-paperclip"></i> Adjuntar evidencia</summary>
+                                    <form action="{{ route('admin.internal-projects.feedback.files.store', [$project, $fb]) }}" method="POST" enctype="multipart/form-data" style="display:flex; gap:.5rem; flex-wrap:wrap; align-items:center; margin-top:.45rem;">
+                                        @csrf
+                                        <input type="file" name="archivos[]" multiple accept="image/*,video/*,.pdf,.doc,.docx,.xls,.xlsx" style="font-size:.75rem;">
+                                        <button type="submit" class="btn-add" style="padding:.35rem .7rem; font-size:.75rem;"><i class="fas fa-upload"></i> Subir</button>
+                                    </form>
+                                </details>
+                            </div>
+                            <form action="{{ route('admin.internal-projects.feedback.update', [$project, $fb]) }}" method="POST" style="margin:0;">
+                                @csrf @method('PUT')
+                                <select name="estado" onchange="this.form.submit()" style="padding:.3rem .5rem; border-radius:8px; border:1px solid #E2E8F0; font-weight:600; color:{{ $fe['color'] }};">
+                                    @foreach($fbEstados as $k => $v)
+                                        <option value="{{ $k }}" {{ $fb->estado === $k ? 'selected' : '' }}>{{ $v['label'] }}</option>
+                                    @endforeach
+                                </select>
+                            </form>
+                            <form action="{{ route('admin.internal-projects.feedback.destroy', [$project, $fb]) }}" method="POST" onsubmit="return confirm('Eliminar este detalle?');">
+                                @csrf @method('DELETE')
+                                <button type="submit" class="btn-delete-sm"><i class="fas fa-times"></i></button>
+                            </form>
+                        </li>
+                    @endforeach
+                </ul>
+            @else
+                <div class="no-data"><i class="fas fa-clipboard-check"></i> Sin detalles de entrega todavía</div>
+            @endif
+
+            <div class="add-form-card">
+                <h4><i class="fas fa-plus"></i> Agregar detalle de entrega</h4>
+                <form action="{{ route('admin.internal-projects.feedback.store', $project) }}" method="POST" enctype="multipart/form-data">
+                    @csrf
+                    <div class="add-row">
+                        <div class="add-field"><label>Tipo</label>
+                            <select name="tipo" style="width:100%; padding:.5rem; border-radius:8px; border:1px solid #E2E8F0;">
+                                <option value="falta">Falta algo</option>
+                                <option value="error">Algo falla</option>
+                                <option value="cambio">Cambio / ajuste</option>
+                                <option value="duda">Duda</option>
+                            </select>
+                        </div>
+                        <div class="add-field" style="grid-column: span 2;"><label>Detalle / ajuste *</label><input type="text" name="texto" required maxlength="1000" placeholder="Ej: El cliente pidió cambiar el color del botón de login"></div>
+                        <div class="add-field"><label>&nbsp;</label><button type="submit" class="btn-add"><i class="fas fa-plus"></i> Agregar</button></div>
+                    </div>
+                    <div class="add-row" style="margin-top:.5rem;">
+                        <div class="add-field" style="grid-column: span 4;"><label>Evidencia (opcional): foto, PDF o video — máx. 50 MB c/u</label><input type="file" name="archivos[]" multiple accept="image/*,video/*,.pdf,.doc,.docx,.xls,.xlsx"></div>
                     </div>
                 </form>
             </div>

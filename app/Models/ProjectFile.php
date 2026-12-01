@@ -12,6 +12,11 @@ class ProjectFile extends Model
         'archivo',
         'tipo',
         'tamano',
+        'visible_cliente',
+    ];
+
+    protected $casts = [
+        'visible_cliente' => 'boolean',
     ];
 
     public function project()

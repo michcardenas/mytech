@@ -11,6 +11,7 @@ class ProjectArea extends Model
     protected $fillable = [
         'internal_project_id',
         'nombre',
+        'descripcion',
         'color',
         'orden',
     ];
@@ -29,6 +30,28 @@ class ProjectArea extends Model
     public function tasks(): HasMany
     {
         return $this->hasMany(ProjectTask::class, 'area_id');
+    }
+
+    /** Total de tareas (items) del modulo; usa la relacion cargada. */
+    public function getTotalTareasAttribute(): int
+    {
+        return $this->tasks->count();
+    }
+
+    /** Tareas marcadas como "Hecho" en el tablero. */
+    public function getTareasHechasAttribute(): int
+    {
+        return $this->tasks->where('columna', 'hecho')->count();
+    }
+
+    /** % de avance del modulo = tareas "Hecho" / total (0-100). */
+    public function getProgresoAttribute(): int
+    {
+        $total = $this->tasks->count();
+
+        return $total > 0
+            ? (int) round($this->tasks->where('columna', 'hecho')->count() / $total * 100)
+            : 0;
     }
 
     /**

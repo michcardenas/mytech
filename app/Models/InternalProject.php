@@ -39,6 +39,7 @@ class InternalProject extends Model
         'horas_totales',
         'valor_hora',
         'puntos_acuerdo',
+        'mostrar_seguimiento_cliente',
         'repo_url',
         'url_produccion',
         'url_pruebas',
@@ -54,6 +55,7 @@ class InternalProject extends Model
         'fecha_facturacion' => 'date',
         'es_recurrente' => 'boolean',
         'es_bolsa_horas' => 'boolean',
+        'mostrar_seguimiento_cliente' => 'boolean',
         'horas_totales' => 'decimal:2',
         'valor_hora' => 'decimal:2',
         'puntos_acuerdo' => 'array',
@@ -166,6 +168,24 @@ class InternalProject extends Model
         return $this->hasMany(ProjectFile::class);
     }
 
+    /** Detalles / feedback del cliente para la fase de entrega. */
+    public function feedbacks()
+    {
+        return $this->hasMany(ProjectFeedback::class)->latest();
+    }
+
+    /** Cantidad de detalles de entrega sin resolver. */
+    public function getFeedbackPendientesAttribute(): int
+    {
+        return $this->feedbacks->where('estado', '!=', 'resuelto')->count();
+    }
+
+    /** El proyecto está listo para entregar: 100% de avance y sin detalles pendientes. */
+    public function getListoParaEntregaAttribute(): bool
+    {
+        return $this->avance >= 100 && $this->feedback_pendientes === 0;
+    }
+
     public function getTotalPagadoAttribute()
     {
         return $this->payments->sum('monto');
@@ -205,6 +225,19 @@ class InternalProject extends Model
         }
 
         return round(($this->total_pagado / $this->precio) * 100);
+    }
+
+    /**
+     * % de avance del proyecto para el cliente = tareas "Hecho" / total de
+     * tareas del tablero (0-100). Usa la relacion tasks ya cargada.
+     */
+    public function getAvanceAttribute(): int
+    {
+        $total = $this->tasks->count();
+
+        return $total > 0
+            ? (int) round($this->tasks->where('columna', 'hecho')->count() / $total * 100)
+            : 0;
     }
 
     /**

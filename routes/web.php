@@ -56,6 +56,8 @@ Route::prefix('portal')->group(function () {
     Route::get('cliente/dashboard', [App\Http\Controllers\Portal\PortalClienteController::class, 'dashboard'])->name('portal.cliente.dashboard');
     Route::get('cliente/recibo/{payment}', [App\Http\Controllers\Portal\PortalClienteController::class, 'receipt'])->name('portal.cliente.receipt');
     Route::get('cliente/cuenta-cobro/{cuenta}', [App\Http\Controllers\Portal\PortalClienteController::class, 'cuentaCobro'])->name('portal.cliente.cuenta-cobro');
+    Route::post('cliente/proyecto/{internal_project}/feedback', [App\Http\Controllers\Portal\PortalClienteController::class, 'storeFeedback'])->name('portal.cliente.feedback.store');
+    Route::post('cliente/feedback/{feedback}/archivos', [App\Http\Controllers\Portal\PortalClienteController::class, 'storeFeedbackFile'])->name('portal.cliente.feedback.files.store');
     Route::post('cliente/logout', [App\Http\Controllers\Portal\PortalClienteController::class, 'logout'])->name('portal.cliente.logout');
 });
 
@@ -271,7 +273,15 @@ Route::middleware('auth')->group(function () {
     Route::post('internal-projects/{internal_project}/expenses', [App\Http\Controllers\Admin\InternalProjectController::class, 'storeExpense'])->name('admin.internal-projects.expenses.store');
     Route::delete('internal-projects/{internal_project}/expenses/{expense}', [App\Http\Controllers\Admin\InternalProjectController::class, 'destroyExpense'])->name('admin.internal-projects.expenses.destroy');
     Route::post('internal-projects/{internal_project}/files', [App\Http\Controllers\Admin\InternalProjectController::class, 'storeFile'])->name('admin.internal-projects.files.store');
+    Route::put('internal-projects/{internal_project}/files/{file}/visible', [App\Http\Controllers\Admin\InternalProjectController::class, 'toggleFileVisible'])->name('admin.internal-projects.files.visible');
     Route::delete('internal-projects/{internal_project}/files/{file}', [App\Http\Controllers\Admin\InternalProjectController::class, 'destroyFile'])->name('admin.internal-projects.files.destroy');
+    Route::put('internal-projects/{internal_project}/seguimiento', [App\Http\Controllers\Admin\InternalProjectController::class, 'toggleSeguimiento'])->name('admin.internal-projects.seguimiento.toggle');
+    Route::post('internal-projects/{internal_project}/feedback', [App\Http\Controllers\Admin\InternalProjectController::class, 'storeFeedback'])->name('admin.internal-projects.feedback.store');
+    Route::put('internal-projects/{internal_project}/feedback/{feedback}', [App\Http\Controllers\Admin\InternalProjectController::class, 'updateFeedback'])->name('admin.internal-projects.feedback.update');
+    Route::delete('internal-projects/{internal_project}/feedback/{feedback}', [App\Http\Controllers\Admin\InternalProjectController::class, 'destroyFeedback'])->name('admin.internal-projects.feedback.destroy');
+    Route::post('internal-projects/{internal_project}/feedback/{feedback}/archivos', [App\Http\Controllers\Admin\InternalProjectController::class, 'storeFeedbackFile'])->name('admin.internal-projects.feedback.files.store');
+    Route::delete('internal-projects/{internal_project}/feedback/{feedback}/archivos/{file}', [App\Http\Controllers\Admin\InternalProjectController::class, 'destroyFeedbackFile'])->name('admin.internal-projects.feedback.files.destroy');
+    Route::put('internal-projects/{internal_project}/entregar', [App\Http\Controllers\Admin\InternalProjectController::class, 'marcarEntregado'])->name('admin.internal-projects.entregar');
 });
 
 // === TABLERO DE TAREAS (Kanban por proyecto) — lado ADMIN ===

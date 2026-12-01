@@ -3,6 +3,7 @@
 namespace App\Http\Controllers\Admin;
 
 use App\Exports\PlantillaBolsaHorasExport;
+use App\Http\Controllers\Concerns\FeedbackFiles;
 use App\Http\Controllers\Controller;
 use App\Imports\BolsaMovimientosImport;
 use App\Models\BolsaMovimiento;
@@ -12,6 +13,8 @@ use App\Models\DeveloperPayment;
 use App\Models\GestionPayment;
 use App\Models\InternalProject;
 use App\Models\ProjectExpense;
+use App\Models\ProjectFeedback;
+use App\Models\ProjectFeedbackFile;
 use App\Models\ProjectFile;
 use App\Models\ProjectPayment;
 use App\Models\Vendedor;
@@ -26,6 +29,8 @@ use Symfony\Component\HttpFoundation\StreamedResponse;
 
 class InternalProjectController extends Controller
 {
+    use FeedbackFiles;
+
     /**
      * Vista principal: agrupada por desarrollador.
      * La lista clásica con filtros avanzados vive en {@see self::todos()}.
@@ -1639,6 +1644,8 @@ class InternalProjectController extends Controller
             'expenses' => fn ($q) => $q->orderBy('fecha', 'desc'),
             'bolsaMovimientos' => fn ($q) => $q->orderBy('fecha', 'desc'),
             'files',
+            'feedbacks.files',
+            'tasks',
             'vendedor',
         ]);
 
@@ -2359,6 +2366,7 @@ class InternalProjectController extends Controller
             'archivo' => $path,
             'tipo' => $file->getMimeType(),
             'tamano' => $file->getSize(),
+            'visible_cliente' => $request->boolean('visible_cliente'),
         ]);
 
         return redirect()->route('admin.internal-projects.show', $internal_project)
@@ -2372,5 +2380,99 @@ class InternalProjectController extends Controller
 
         return redirect()->route('admin.internal-projects.show', $internal_project)
             ->with('success', 'Archivo eliminado.');
+    }
+
+    /** Alterna si un archivo (ej. el contrato) se muestra al cliente en su portal. */
+    public function toggleFileVisible(InternalProject $internal_project, ProjectFile $file)
+    {
+        $file->update(['visible_cliente' => ! $file->visible_cliente]);
+
+        return redirect()->route('admin.internal-projects.show', $internal_project)
+            ->with('success', $file->visible_cliente
+                ? 'Archivo visible para el cliente.'
+                : 'Archivo oculto para el cliente.');
+    }
+
+    /** Activa/desactiva la vista de seguimiento (avance por módulos) en el portal del cliente. */
+    public function toggleSeguimiento(Request $request, InternalProject $internal_project)
+    {
+        $internal_project->update([
+            'mostrar_seguimiento_cliente' => $request->boolean('mostrar_seguimiento_cliente'),
+        ]);
+
+        return redirect()->route('admin.internal-projects.show', $internal_project)
+            ->with('success', $internal_project->mostrar_seguimiento_cliente
+                ? 'Seguimiento activado: el cliente ya puede ver el avance.'
+                : 'Seguimiento desactivado para el cliente.');
+    }
+
+    /** MyTech registra un detalle/ajuste de entrega. */
+    public function storeFeedback(Request $request, InternalProject $internal_project)
+    {
+        $data = $request->validate(array_merge([
+            'texto' => 'required|string|max:1000',
+            'tipo' => 'nullable|in:falta,error,cambio,duda',
+        ], $this->reglasFeedbackFiles()));
+
+        $feedback = $internal_project->feedbacks()->create([
+            'texto' => $data['texto'],
+            'autor' => 'mytech',
+            'tipo' => $data['tipo'] ?? 'falta',
+            'estado' => 'pendiente',
+        ]);
+        $this->guardarFeedbackFiles($request, $feedback);
+
+        return redirect()->route('admin.internal-projects.show', $internal_project)
+            ->with('success', 'Detalle de entrega agregado.');
+    }
+
+    /** Adjunta evidencia (foto/PDF/video) a un detalle de entrega. */
+    public function storeFeedbackFile(Request $request, InternalProject $internal_project, ProjectFeedback $feedback)
+    {
+        $request->validate($this->reglasFeedbackFiles());
+        $this->guardarFeedbackFiles($request, $feedback);
+
+        return redirect()->route('admin.internal-projects.show', $internal_project)
+            ->with('success', 'Evidencia adjuntada al detalle.');
+    }
+
+    public function destroyFeedbackFile(InternalProject $internal_project, ProjectFeedback $feedback, ProjectFeedbackFile $file)
+    {
+        $this->borrarFeedbackFile($file);
+
+        return redirect()->route('admin.internal-projects.show', $internal_project)
+            ->with('success', 'Evidencia eliminada.');
+    }
+
+    /** Cambia el estado de un detalle (pendiente / en_revision / resuelto). */
+    public function updateFeedback(Request $request, InternalProject $internal_project, ProjectFeedback $feedback)
+    {
+        $data = $request->validate(['estado' => 'required|in:pendiente,en_revision,resuelto']);
+
+        $feedback->update([
+            'estado' => $data['estado'],
+            'resuelto_at' => $data['estado'] === 'resuelto' ? now() : null,
+        ]);
+
+        return redirect()->route('admin.internal-projects.show', $internal_project)
+            ->with('success', 'Detalle actualizado.');
+    }
+
+    public function destroyFeedback(InternalProject $internal_project, ProjectFeedback $feedback)
+    {
+        $this->borrarArchivosDeFeedback($feedback);
+        $feedback->delete();
+
+        return redirect()->route('admin.internal-projects.show', $internal_project)
+            ->with('success', 'Detalle eliminado.');
+    }
+
+    /** Marca el proyecto como entregado (estado completado). */
+    public function marcarEntregado(InternalProject $internal_project)
+    {
+        $internal_project->update(['estado' => 'completado']);
+
+        return redirect()->route('admin.internal-projects.show', $internal_project)
+            ->with('success', '¡Proyecto marcado como entregado!');
     }
 }

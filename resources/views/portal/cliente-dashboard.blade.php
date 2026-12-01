@@ -193,6 +193,93 @@
             .clibn-img { width: 100%; height: 150px; }
             .clibn-arrow { display: none !important; }
         }
+
+        /* ===== Seguimiento del proyecto (trazabilidad por módulos) ===== */
+        .seg-card { border: 1px solid #E9EEF5; }
+        .seg-top { display: flex; align-items: center; gap: 1.5rem; flex-wrap: wrap; margin-bottom: 1.1rem; padding-bottom: 1.2rem; border-bottom: 1px solid #F1F5F9; }
+        .seg-ring { position: relative; width: 128px; height: 128px; flex-shrink: 0; margin: 0 auto; }
+        .seg-ring svg { width: 100%; height: 100%; transform: rotate(-90deg); overflow: visible; }
+        .seg-ring .t { fill: none; stroke: #EEF2F7; stroke-width: 11; }
+        .seg-ring .v { fill: none; stroke-width: 11; stroke-linecap: round; filter: drop-shadow(0 3px 6px rgba(37,99,235,.18)); }
+        .seg-ring .c { position: absolute; inset: 0; display: flex; flex-direction: column; align-items: center; justify-content: center; }
+        .seg-ring .n { font-size: 2rem; font-weight: 800; color: #0F172A; line-height: 1; letter-spacing: -.03em; font-variant-numeric: tabular-nums; }
+        .seg-ring .n small { font-size: .95rem; color: #64748B; }
+        .seg-ring .l { font-size: .62rem; text-transform: uppercase; letter-spacing: .06em; color: #94A3B8; font-weight: 800; margin-top: .28rem; }
+        .seg-info { flex: 1; min-width: 220px; }
+        .seg-info h4 { font-size: 1.05rem; font-weight: 800; color: #0F172A; margin-bottom: .3rem; letter-spacing: -.02em; }
+        .seg-info p { font-size: .85rem; color: #64748B; line-height: 1.5; margin: 0; }
+        .seg-stat { display: flex; gap: 1.5rem; flex-wrap: wrap; margin-top: .8rem; }
+        .seg-stat div { font-size: .78rem; color: #64748B; font-weight: 600; }
+        .seg-stat strong { display: block; font-size: 1.15rem; color: #0F172A; font-weight: 800; font-variant-numeric: tabular-nums; }
+
+        .mod { border: 1px solid #EEF2F7; border-radius: 12px; margin-bottom: .55rem; overflow: hidden; background: #fff; }
+        .mod-head { display: flex; align-items: center; gap: .85rem; padding: .8rem 1rem; cursor: pointer; user-select: none; }
+        .mod-head:hover { background: #FAFBFC; }
+        .mod-chev { color: #94A3B8; transition: transform .2s; font-size: .78rem; flex-shrink: 0; }
+        .mod.open .mod-chev { transform: rotate(90deg); }
+        .mod-main { flex: 1; min-width: 0; }
+        .mod-name { font-weight: 700; color: #0F172A; font-size: .9rem; }
+        .mod-desc { font-size: .77rem; color: #94A3B8; margin-top: .15rem; line-height: 1.4; }
+        .mod-right { display: flex; align-items: center; gap: .7rem; flex-shrink: 0; }
+        .mod-barwrap { width: 84px; height: 7px; border-radius: 999px; background: #F1F5F9; overflow: hidden; }
+        .mod-barwrap > span { display: block; height: 100%; border-radius: 999px; transition: width .4s var(--ease-out); }
+        .mod-pct { font-size: .8rem; font-weight: 800; min-width: 38px; text-align: right; font-variant-numeric: tabular-nums; }
+        .mod-items { display: none; padding: .1rem 1rem .8rem 2.6rem; }
+        .mod.open .mod-items { display: block; }
+        .it { display: flex; align-items: center; gap: .6rem; padding: .45rem 0; border-top: 1px dashed #F1F5F9; font-size: .85rem; }
+        .it:first-child { border-top: none; }
+        .it-dot { width: 9px; height: 9px; border-radius: 999px; flex-shrink: 0; }
+        .it-txt { flex: 1; color: #334155; min-width: 0; }
+        .it-badge { font-size: .66rem; font-weight: 800; padding: .13rem .52rem; border-radius: 999px; white-space: nowrap; }
+
+        .seg-sub { font-size: .72rem; text-transform: uppercase; letter-spacing: .04em; color: #94A3B8; font-weight: 800; margin: 1.35rem 0 .6rem; display: flex; align-items: center; gap: .4rem; }
+        .seg-sub i { color: #2563EB; }
+        .doc { display: flex; align-items: center; gap: .75rem; padding: .7rem .9rem; background: #F8FAFC; border: 1px solid #EEF2F7; border-radius: 11px; margin-bottom: .5rem; }
+        .doc-ico { width: 36px; height: 36px; border-radius: 9px; background: #FEF2F2; color: #DC2626; display: flex; align-items: center; justify-content: center; flex-shrink: 0; }
+        .doc-main { flex: 1; min-width: 0; }
+        .doc-name { font-weight: 700; color: #0F172A; font-size: .87rem; }
+        .doc-meta { font-size: .72rem; color: #94A3B8; }
+        .cond { display: flex; align-items: flex-start; gap: .6rem; padding: .55rem .1rem; font-size: .86rem; color: #334155; border-bottom: 1px solid #F8FAFC; line-height: 1.5; }
+        .cond > i { color: #16A34A; margin-top: .22rem; font-size: .82rem; flex-shrink: 0; }
+
+        /* ===== Detalles para la entrega (feedback del cliente) ===== */
+        .flash-ok { display: flex; align-items: center; gap: .6rem; background: #F0FDF4; border: 1px solid #BBF7D0; color: #166534; border-radius: 12px; padding: .8rem 1rem; font-weight: 600; font-size: .9rem; margin-bottom: 1rem; }
+        .fb-ready { display: flex; align-items: center; gap: .6rem; padding: .8rem 1rem; background: #F0FDF4; border: 1px solid #BBF7D0; color: #166534; border-radius: 11px; font-weight: 600; font-size: .88rem; margin-bottom: .7rem; }
+        .fb-item { display: flex; align-items: center; gap: .7rem; padding: .6rem .1rem; border-bottom: 1px solid #F1F5F9; }
+        .fb-dot { width: 9px; height: 9px; border-radius: 999px; flex-shrink: 0; }
+        .fb-main { flex: 1; min-width: 0; }
+        .fb-text { font-size: .88rem; color: #334155; line-height: 1.45; }
+        .fb-meta { font-size: .72rem; color: #94A3B8; margin-top: .1rem; }
+        .fb-badge { font-size: .66rem; font-weight: 800; padding: .13rem .55rem; border-radius: 999px; white-space: nowrap; }
+        .fb-form { margin-top: .8rem; display: flex; gap: .6rem; flex-wrap: wrap; align-items: flex-end; }
+        .fb-form textarea { flex: 1; min-width: 220px; border: 1px solid #E2E8F0; border-radius: 10px; padding: .6rem .8rem; font-family: inherit; font-size: .88rem; resize: vertical; color: #0F172A; }
+        .fb-form textarea:focus { outline: none; border-color: #2563EB; box-shadow: 0 0 0 3px rgba(37,99,235,.12); }
+        .fb-form button { background: #2563EB; color: #fff; border: none; border-radius: 10px; padding: .65rem 1.1rem; font-weight: 700; font-size: .85rem; cursor: pointer; display: inline-flex; align-items: center; gap: .45rem; white-space: nowrap; }
+        .fb-form button:hover { background: #1D4ED8; }
+
+        /* Detalle como tarjeta + evidencia (fotos / PDF / video) */
+        .fb-card { border: 1px solid #EEF2F7; border-radius: 12px; padding: .75rem .9rem; margin-bottom: .6rem; background: #fff; }
+        .fb-card-top { display: flex; align-items: center; justify-content: space-between; gap: .5rem; margin-bottom: .4rem; }
+        .fb-tipo { font-size: .66rem; font-weight: 800; padding: .13rem .55rem; border-radius: 999px; display: inline-flex; align-items: center; gap: .3rem; }
+        .fb-files { display: flex; flex-wrap: wrap; gap: .5rem; margin-top: .6rem; }
+        .fb-thumb { display: block; width: 72px; height: 72px; border-radius: 9px; overflow: hidden; border: 1px solid #EEF2F7; }
+        .fb-thumb img { width: 100%; height: 100%; object-fit: cover; display: block; }
+        .fb-video { width: 170px; max-width: 100%; border-radius: 9px; background: #000; }
+        .fb-doc { display: inline-flex; align-items: center; gap: .4rem; padding: .45rem .7rem; background: #F8FAFC; border: 1px solid #EEF2F7; border-radius: 9px; font-size: .78rem; color: #334155; text-decoration: none; max-width: 190px; }
+        .fb-doc span { overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+        .fb-doc i { color: #DC2626; }
+        .fb-add { margin-top: .55rem; }
+        .fb-add summary { font-size: .76rem; color: #2563EB; cursor: pointer; font-weight: 600; list-style: none; display: inline-flex; align-items: center; gap: .35rem; }
+        .fb-add summary::-webkit-details-marker { display: none; }
+        .fb-add-form { display: flex; gap: .5rem; flex-wrap: wrap; align-items: center; margin-top: .5rem; }
+        .fb-add-form input[type=file] { font-size: .76rem; max-width: 100%; }
+        .fb-add-form button { background: #EEF4FF; color: #1D4ED8; border: none; border-radius: 8px; padding: .4rem .7rem; font-weight: 700; font-size: .76rem; cursor: pointer; }
+        .fb-form { display: block; }
+        .fb-form-row { display: flex; gap: .6rem; flex-wrap: wrap; align-items: center; margin-top: .5rem; }
+        .fb-form-row textarea { flex: 1; min-width: 200px; }
+        .fb-select { border: 1px solid #E2E8F0; border-radius: 10px; padding: .55rem .7rem; font-family: inherit; font-size: .85rem; font-weight: 600; color: #334155; background: #fff; }
+        .fb-fileinput { display: inline-flex; align-items: center; gap: .45rem; font-size: .8rem; color: #475569; font-weight: 600; cursor: pointer; background: #F8FAFC; border: 1px dashed #CBD5E1; border-radius: 10px; padding: .55rem .85rem; }
+        .fb-fileinput input[type=file] { display: none; }
     </style>
 </head>
 <body>
@@ -210,6 +297,10 @@
             <button type="submit" class="btn-logout"><i class="fas fa-sign-out-alt"></i> Salir</button>
         </form>
     </div>
+
+    @if(session('success'))
+        <div class="flash-ok"><i class="fas fa-circle-check"></i> {{ session('success') }}</div>
+    @endif
 
     @if(isset($banners) && $banners->isNotEmpty())
         <div class="clibn-carousel" id="clibnCarousel">
@@ -392,6 +483,186 @@
             @else
                 <div class="bolsa-empty">Aún no hemos consumido horas de esta bolsa.</div>
             @endif
+        </div>
+    @endforeach
+
+    @php
+        $segProyectos = $proyectos->where('mostrar_seguimiento_cliente', true);
+        $itEstados = [
+            'hecho' => ['Hecho', '#16A34A', '#DCFCE7'],
+            'en_revision' => ['En revisión', '#B45309', '#FEF3C7'],
+            'en_progreso' => ['En progreso', '#1D4ED8', '#DBEAFE'],
+            'por_hacer' => ['Pendiente', '#64748B', '#F1F5F9'],
+        ];
+        $itFeedbackEstados = [
+            'pendiente' => ['Pendiente', '#B45309', '#FEF3C7'],
+            'en_revision' => ['En revisión', '#1D4ED8', '#DBEAFE'],
+            'resuelto' => ['Resuelto', '#166534', '#DCFCE7'],
+        ];
+    @endphp
+    @foreach($segProyectos as $sp)
+        @php
+            $avance = $sp->avance;
+            $segColor = $avance >= 100 ? '#16A34A' : ($avance >= 50 ? '#2563EB' : '#F59E0B');
+            $totalItems = $sp->tasks->count();
+            $itemsHechos = $sp->tasks->where('columna', 'hecho')->count();
+            $circ = 2 * M_PI * 54;
+            $segOffset = round($circ * (1 - min(max($avance, 0), 100) / 100), 2);
+            $gid = 'segGrad'.$loop->index;
+        @endphp
+        <div class="panel seg-card">
+            <div class="panel-head">
+                <h3><i class="fas fa-diagram-project" style="color:#2563EB;"></i> Seguimiento · {{ $sp->nombre }}</h3>
+                <span class="estado {{ $sp->estado }}"><span class="dot"></span>{{ $sp->estado_label }}</span>
+            </div>
+
+            <div class="seg-top">
+                <div class="seg-ring">
+                    <svg viewBox="0 0 120 120" role="img" aria-label="{{ $avance }}% de avance">
+                        <defs>
+                            <linearGradient id="{{ $gid }}" x1="0%" y1="0%" x2="100%" y2="100%">
+                                <stop offset="0%" stop-color="#60A5FA"/>
+                                <stop offset="100%" stop-color="{{ $segColor }}"/>
+                            </linearGradient>
+                        </defs>
+                        <circle class="t" cx="60" cy="60" r="54"/>
+                        <circle class="v" cx="60" cy="60" r="54" stroke="url(#{{ $gid }})"
+                                stroke-dasharray="{{ round($circ, 2) }}" stroke-dashoffset="{{ $segOffset }}"/>
+                    </svg>
+                    <div class="c">
+                        <div class="n">{{ $avance }}<small>%</small></div>
+                        <div class="l">Avance</div>
+                    </div>
+                </div>
+                <div class="seg-info">
+                    <h4>Así va tu proyecto</h4>
+                    <p>El avance se calcula sobre los ítems entregados de cada módulo del alcance. Se actualiza a medida que el equipo completa el trabajo.</p>
+                    <div class="seg-stat">
+                        <div><strong>{{ $sp->areas->count() }}</strong> módulos</div>
+                        <div><strong>{{ $itemsHechos }}/{{ $totalItems }}</strong> ítems listos</div>
+                    </div>
+                </div>
+            </div>
+
+            <div class="seg-sub"><i class="fas fa-layer-group"></i> Módulos del alcance</div>
+            @forelse($sp->areas as $area)
+                @php
+                    $aPct = $area->progreso;
+                    $aColor = $aPct >= 100 ? '#16A34A' : ($aPct >= 50 ? '#2563EB' : ($aPct > 0 ? '#F59E0B' : '#CBD5E1'));
+                @endphp
+                <div class="mod{{ $loop->first ? ' open' : '' }}">
+                    <div class="mod-head" onclick="this.parentElement.classList.toggle('open')">
+                        <i class="fas fa-chevron-right mod-chev"></i>
+                        <div class="mod-main">
+                            <div class="mod-name">{{ $area->nombre }}</div>
+                            @if($area->descripcion)<div class="mod-desc">{{ $area->descripcion }}</div>@endif
+                        </div>
+                        <div class="mod-right">
+                            <div class="mod-barwrap"><span style="width:{{ $aPct }}%; background:{{ $aColor }};"></span></div>
+                            <span class="mod-pct" style="color:{{ $aColor }};">{{ $aPct }}%</span>
+                        </div>
+                    </div>
+                    <div class="mod-items">
+                        @forelse($area->tasks as $t)
+                            @php $ie = $itEstados[$t->columna] ?? $itEstados['por_hacer']; @endphp
+                            <div class="it">
+                                <span class="it-dot" style="background:{{ $ie[1] }};"></span>
+                                <span class="it-txt">{{ $t->titulo }}</span>
+                                <span class="it-badge" style="color:{{ $ie[1] }}; background:{{ $ie[2] }};">{{ $ie[0] }}</span>
+                            </div>
+                        @empty
+                            <div style="font-size:.8rem; color:#94A3B8; padding:.4rem 0;">Sin ítems cargados todavía.</div>
+                        @endforelse
+                    </div>
+                </div>
+            @empty
+                <div class="empty" style="padding:1.5rem;"><i class="fas fa-layer-group"></i><div>Aún no hay módulos cargados.</div></div>
+            @endforelse
+
+            @if($sp->files->isNotEmpty())
+                <div class="seg-sub"><i class="fas fa-file-contract"></i> Documentos del contrato</div>
+                @foreach($sp->files as $doc)
+                    <div class="doc">
+                        <span class="doc-ico"><i class="fas {{ $doc->icono }}"></i></span>
+                        <div class="doc-main">
+                            <div class="doc-name">{{ $doc->nombre }}</div>
+                            <div class="doc-meta">{{ $doc->tamano_formateado }}</div>
+                        </div>
+                        <a href="{{ asset('storage/'.$doc->archivo) }}" target="_blank" rel="noopener" class="btn-recibo"><i class="fas fa-download"></i> Descargar</a>
+                    </div>
+                @endforeach
+            @endif
+
+            @if(!empty($sp->puntos_acuerdo))
+                <div class="seg-sub"><i class="fas fa-list-check"></i> Alcance y condiciones</div>
+                @foreach($sp->puntos_acuerdo as $pt)
+                    <div class="cond"><i class="fas fa-circle-check"></i><span>{{ is_array($pt) ? ($pt['texto'] ?? '') : $pt }}</span></div>
+                @endforeach
+            @endif
+
+            {{-- Detalles para la entrega / feedback del cliente --}}
+            <div class="seg-sub"><i class="fas fa-clipboard-check"></i> Detalles para la entrega</div>
+            @if($sp->listo_para_entrega)
+                <div class="fb-ready"><i class="fas fa-circle-check"></i> Desarrollo al 100% y sin detalles pendientes. ¡Tu proyecto está listo para la entrega final!</div>
+            @endif
+            @forelse($sp->feedbacks as $fb)
+                @php
+                    $fe = $itFeedbackEstados[$fb->estado] ?? $itFeedbackEstados['pendiente'];
+                    $ft = \App\Models\ProjectFeedback::TIPOS[$fb->tipo] ?? \App\Models\ProjectFeedback::TIPOS['falta'];
+                @endphp
+                <div class="fb-card">
+                    <div class="fb-card-top">
+                        <span class="fb-tipo" style="color:{{ $ft['color'] }}; background:{{ $ft['bg'] }};"><i class="fas {{ $ft['icon'] }}"></i> {{ $ft['label'] }}</span>
+                        <span class="fb-badge" style="color:{{ $fe[1] }}; background:{{ $fe[2] }};">{{ $fe[0] }}</span>
+                    </div>
+                    <div class="fb-text">{{ $fb->texto }}</div>
+                    <div class="fb-meta">{{ $fb->autor === 'cliente' ? 'Reportado por ti' : 'MyTech' }} &middot; {{ $fb->created_at->format('d/m/Y') }}</div>
+
+                    @if($fb->files->isNotEmpty())
+                        <div class="fb-files">
+                            @foreach($fb->files as $file)
+                                @if($file->es_imagen)
+                                    <a href="{{ $file->url }}" target="_blank" rel="noopener" class="fb-thumb"><img src="{{ $file->url }}" alt="{{ $file->nombre }}" loading="lazy"></a>
+                                @elseif($file->es_video)
+                                    <video class="fb-video" controls preload="metadata" src="{{ $file->url }}"></video>
+                                @else
+                                    <a href="{{ $file->url }}" target="_blank" rel="noopener" class="fb-doc"><i class="fas {{ $file->icono }}"></i> <span>{{ $file->nombre }}</span></a>
+                                @endif
+                            @endforeach
+                        </div>
+                    @endif
+
+                    <details class="fb-add">
+                        <summary><i class="fas fa-paperclip"></i> Adjuntar evidencia</summary>
+                        <form method="POST" action="{{ route('portal.cliente.feedback.files.store', $fb) }}" enctype="multipart/form-data" class="fb-add-form">
+                            @csrf
+                            <input type="file" name="archivos[]" multiple accept="image/*,video/*,.pdf,.doc,.docx,.xls,.xlsx">
+                            <button type="submit"><i class="fas fa-upload"></i> Subir</button>
+                        </form>
+                    </details>
+                </div>
+            @empty
+                <div style="font-size:.84rem; color:#94A3B8; padding:.3rem 0 .4rem;">Aún no hay detalles reportados. Si notas algo por ajustar, cuéntanos aquí abajo. 👇</div>
+            @endforelse
+
+            <form method="POST" action="{{ route('portal.cliente.feedback.store', $sp) }}" enctype="multipart/form-data" class="fb-form">
+                @csrf
+                <div class="fb-form-row">
+                    <select name="tipo" class="fb-select">
+                        <option value="falta">Falta algo</option>
+                        <option value="error">Algo falla</option>
+                        <option value="cambio">Cambio / ajuste</option>
+                        <option value="duda">Duda</option>
+                    </select>
+                    <textarea name="texto" rows="2" maxlength="1000" required placeholder="¿Falta algún detalle o ajuste? Escríbelo aquí y lo revisamos."></textarea>
+                </div>
+                <div class="fb-form-row">
+                    <label class="fb-fileinput"><i class="fas fa-paperclip"></i> Adjuntar foto, PDF o video
+                        <input type="file" name="archivos[]" multiple accept="image/*,video/*,.pdf,.doc,.docx,.xls,.xlsx">
+                    </label>
+                    <button type="submit"><i class="fas fa-paper-plane"></i> Reportar detalle</button>
+                </div>
+            </form>
         </div>
     @endforeach
 
