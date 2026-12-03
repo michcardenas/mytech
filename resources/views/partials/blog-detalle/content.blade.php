@@ -66,6 +66,43 @@
                     {!! $post->content !!}
                 </div>
 
+                {{-- CTA de conversión — lleva al lector del blog a cotizar y a las landings comerciales (paso 3 estudio SEO) --}}
+                <aside class="mt-cta-conv" aria-label="Cotiza tu proyecto de software">
+                    <style>
+                    .mt-cta-conv{margin-top:3rem;padding:2rem 2rem 1.75rem;border-radius:1.25rem;border:1px solid #DCE6FB;background:linear-gradient(135deg,#F5F8FF 0%,#EAF1FF 100%);box-shadow:0 10px 30px rgba(37,99,235,.08)}
+                    .mt-cta-conv__eyebrow{font-family:"JetBrains Mono",ui-monospace,monospace;font-size:11px;text-transform:uppercase;letter-spacing:.16em;color:#2563EB;margin:0}
+                    .mt-cta-conv__title{font-family:"Inter Tight","Inter",sans-serif;font-weight:700;color:#111827;font-size:clamp(1.25rem,2.4vw,1.6rem);line-height:1.2;letter-spacing:-.02em;margin:.5rem 0 .4rem}
+                    .mt-cta-conv__text{color:#4B5563;font-size:15px;line-height:1.6;max-width:60ch;margin:0}
+                    .mt-cta-conv__actions{display:flex;flex-wrap:wrap;gap:.9rem;align-items:center;margin-top:1.25rem}
+                    .mt-cta-conv__btn{display:inline-flex;align-items:center;gap:.5rem;background:#2563EB;color:#fff;font-weight:600;font-size:15px;padding:.8rem 1.4rem;border-radius:.75rem;text-decoration:none;box-shadow:0 8px 22px rgba(37,99,235,.28);transition:transform .15s ease,box-shadow .15s ease}
+                    .mt-cta-conv__btn:hover{transform:translateY(-1px);box-shadow:0 12px 28px rgba(37,99,235,.34)}
+                    .mt-cta-conv__btn:focus-visible{outline:3px solid #93C5FD;outline-offset:2px}
+                    .mt-cta-conv__note{font-family:"JetBrains Mono",ui-monospace,monospace;font-size:11.5px;color:#6B7280}
+                    .mt-cta-conv__links{margin-top:1.5rem;padding-top:1.25rem;border-top:1px dashed #C9D8F5;display:flex;flex-wrap:wrap;gap:.5rem}
+                    .mt-cta-conv__links-label{width:100%;font-family:"JetBrains Mono",ui-monospace,monospace;font-size:10.5px;text-transform:uppercase;letter-spacing:.16em;color:#9CA3AF;margin:0 0 .15rem}
+                    .mt-cta-conv__chip{display:inline-flex;align-items:center;background:#fff;border:1px solid #DCE6FB;color:#1D4ED8;font-size:13.5px;font-weight:500;padding:.45rem .85rem;border-radius:999px;text-decoration:none;transition:border-color .15s ease,color .15s ease}
+                    .mt-cta-conv__chip:hover{border-color:#2563EB;color:#1E40AF}
+                    .mt-cta-conv__chip:focus-visible{outline:3px solid #93C5FD;outline-offset:2px}
+                    </style>
+                    <p class="mt-cta-conv__eyebrow">MY Tech Solutions</p>
+                    <p class="mt-cta-conv__title">¿Necesitas software a medida para tu empresa?</p>
+                    <p class="mt-cta-conv__text">Construimos plataformas web, SaaS, ERPs y automatizaciones con IA para empresas en Colombia y LATAM. Te damos un estimado real, sin compromiso, en menos de 24 horas.</p>
+                    <div class="mt-cta-conv__actions">
+                        <a href="{{ route('contacto.index') }}" class="mt-cta-conv__btn">
+                            Cotiza tu proyecto gratis
+                            <span aria-hidden="true">&rarr;</span>
+                        </a>
+                        <span class="mt-cta-conv__note">Respuesta en 24h &middot; WhatsApp o formulario</span>
+                    </div>
+                    <div class="mt-cta-conv__links">
+                        <span class="mt-cta-conv__links-label">Servicios</span>
+                        <a class="mt-cta-conv__chip" href="{{ url('/software-a-la-medida') }}">Software a la medida</a>
+                        <a class="mt-cta-conv__chip" href="{{ url('/automatizacion-ia-empresas') }}">Automatización con IA</a>
+                        <a class="mt-cta-conv__chip" href="{{ url('/software-facturacion-electronica-dian') }}">Facturación DIAN</a>
+                        <a class="mt-cta-conv__chip" href="{{ url('/chatbots-ia-whatsapp') }}">Chatbots IA WhatsApp</a>
+                    </div>
+                </aside>
+
                 {{-- Tags inline al final del contenido --}}
                 @if(count($tags) > 0)
                     <div class="mt-bd-tags-inline">
