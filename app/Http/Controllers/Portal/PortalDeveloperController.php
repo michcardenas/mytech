@@ -407,7 +407,10 @@ class PortalDeveloperController extends Controller
                     || $t->subtasks->contains(fn ($s) => (int) $s->developer_id === $dev->id);
             })->count(),
             'equipo' => $project->equipo,
-            'documentos' => $project->files,
+            // El dev no ve los documentos marcados como visibles para el cliente
+            // (propuesta, cuentas de cobro, etc.): esos llevan valores del cliente
+            // y el dev trabaja desde los módulos/ítems del tablero, no desde esos PDF.
+            'documentos' => $project->files->where('visible_cliente', false)->values(),
             'esAdmin' => false,
             'puedeEditar' => true,
             'currentDeveloperId' => $dev->id,
