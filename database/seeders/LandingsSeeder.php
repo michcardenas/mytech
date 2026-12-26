@@ -48,6 +48,45 @@ class LandingsSeeder extends Seeder
 
         return [
             [
+                'slug' => 'desarrollo-de-software-bogota',
+                'title' => 'Desarrollo de Software a la Medida en Bogotá',
+                'seo' => [
+                    'meta_title' => 'Desarrollo de Software a la Medida en Bogotá | MY Tech',
+                    'meta_description' => 'Empresa de desarrollo de software a la medida en Bogotá: apps web, SaaS, ERP, CRM, e-commerce y facturación DIAN en Laravel. Equipo colombiano, reuniones presenciales o remotas. Cotiza gratis · respuesta en 24h.',
+                    'meta_keywords' => 'desarrollo de software bogota, desarrollo de software a la medida bogota, empresa de desarrollo de software bogota, agencia de software bogota, software a la medida bogota, desarrollo de software en bogota, programadores bogota',
+                    'canonical_url' => $base.'/desarrollo-de-software-bogota',
+                    'robots' => 'index,follow',
+                    'og_title' => 'Desarrollo de Software a la Medida en Bogotá',
+                    'og_description' => 'Empresa colombiana de desarrollo de software a la medida en Bogotá: apps web, SaaS, ERP, CRM, e-commerce y facturación DIAN en Laravel. Reuniones presenciales o remotas. Cotiza gratis.',
+                    'og_type' => 'website',
+                    'og_url' => $base.'/desarrollo-de-software-bogota',
+                    'og_site_name' => 'MY Tech Solutions',
+                    'twitter_card' => 'summary_large_image',
+                    'twitter_title' => 'Desarrollo de Software a la Medida en Bogotá',
+                    'twitter_description' => 'Empresa colombiana de desarrollo de software a la medida en Bogotá: web, SaaS, ERP, CRM, e-commerce y facturación DIAN. Reuniones presenciales o remotas. Cotiza gratis.',
+                    'focus_keyword' => 'desarrollo de software bogota',
+                    'breadcrumb_title' => 'Desarrollo de Software en Bogotá',
+                    'sitemap_include' => true,
+                    'sitemap_priority' => 0.9,
+                    'sitemap_changefreq' => 'monthly',
+                    'schema_markup' => $this->serviceSchema(
+                        $base,
+                        'desarrollo-de-software-bogota',
+                        'Desarrollo de software a la medida en Bogotá',
+                        'Desarrollo de Software a la Medida en Bogotá | MY Tech',
+                        'Empresa de desarrollo de software a la medida en Bogotá, Colombia.',
+                        'Desarrollo de software a la medida en Bogotá',
+                        'Empresa de desarrollo de software a la medida en Bogotá, Colombia: aplicaciones web, plataformas SaaS, ERPs, CRMs, tiendas e-commerce, apps móviles, integración de sistemas y facturación electrónica homologada por la DIAN, desarrolladas sobre Laravel por un equipo colombiano, con reuniones presenciales en Bogotá o remotas, cotización en pesos y soporte en la misma zona horaria.',
+                        [
+                            ['@type' => 'City', 'name' => 'Bogotá'],
+                            ['@type' => 'Country', 'name' => 'Colombia'],
+                        ],
+                        '1500',
+                        'Desarrollo de Software en Bogotá',
+                    ),
+                ],
+            ],
+            [
                 'slug' => 'chatbots-ia-whatsapp',
                 'title' => 'Chatbots con IA para WhatsApp',
                 'seo' => [

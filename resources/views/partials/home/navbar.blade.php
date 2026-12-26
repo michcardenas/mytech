@@ -10,6 +10,7 @@
     $navItems = [
         ['route' => 'home',                 'label' => 'Inicio'],
         ['route' => 'servicios.index',      'label' => 'Servicios', 'children' => [
+            ['url' => url('/desarrollo-de-software-bogota'),          'label' => 'Desarrollo de software en Bogotá', 'desc' => 'Empresa en Colombia · a la medida'],
             ['url' => url('/chatbots-ia-whatsapp'),                    'label' => 'Chatbots con IA para WhatsApp', 'desc' => 'Atienden, cobran y agendan 24/7'],
             ['url' => url('/automatizacion-ia-empresas'),             'label' => 'Automatización con IA',        'desc' => 'Correos, documentos y contratos'],
             ['url' => url('/software-a-la-medida'),                   'label' => 'Software a la medida',          'desc' => 'SaaS y plataformas web'],
