@@ -23,6 +23,10 @@
             'a' => 'Sí. Conectamos la facturación con SIIGO, con tu ERP, tu e-commerce o tu punto de venta mediante API, para que factures desde donde ya trabajas sin volver a digitar. Para CLC & CIA integramos la emisión con SIIGO y la DIAN; para Great Baby construimos un motor de exportación a SIIGO. La factura se genera, se valida y se envía sola.',
         ],
         [
+            'q' => '¿Pueden integrar la facturación electrónica con mi ERP o mi sistema contable?',
+            'a' => 'Sí. Integramos la facturación electrónica de la DIAN directamente con tu ERP y tu software contable por API, en ambos sentidos: la venta que registras en tu sistema genera el documento, se valida ante la DIAN y el resultado (CUFE, estado y PDF) vuelve a tu contabilidad. Trabajamos con SIIGO y con el ERP o e-commerce que ya uses, para que no digites la misma factura en dos lugares.',
+        ],
+        [
             'q' => '¿Qué documentos electrónicos cubre?',
             'a' => 'Factura electrónica de venta, notas crédito y notas débito, y documento soporte en adquisiciones a no obligados a facturar. Cada documento se emite en XML UBL 2.1, se valida ante la DIAN y se entrega al adquiriente en PDF con QR y CUFE. Si tu operación necesita nómina electrónica o documentos de exportación, lo evaluamos en el alcance.',
         ],
@@ -78,7 +82,7 @@
                 </div>
 
                 <h1 class="mt-7 text-hero font-display text-mt-text" data-animate>
-                    Software de facturación electrónica <span class="text-mt-accent">DIAN</span>, dentro de tu operación.
+                    Software de facturación electrónica <span class="text-mt-accent">DIAN</span>, integrado con tu ERP.
                 </h1>
 
                 <p class="mt-7 text-base md:text-lg text-mt-text-2 leading-relaxed" data-animate>
@@ -278,6 +282,43 @@
                     </div>
                 @endforeach
             </div>
+        </div>
+    </div>
+</section>
+
+{{-- ============================================================= --}}
+{{-- INTEGRACIÓN CON ERP / SISTEMAS CONTABLES                      --}}
+{{-- ============================================================= --}}
+<section class="relative py-28 md:py-36 bg-mt-bg-2 border-t border-mt-border">
+    <div class="mt-container">
+        <div class="grid lg:grid-cols-2 gap-12 lg:gap-16 items-start">
+            <div data-animate>
+                <span class="mt-eyebrow-gray">Integración</span>
+                <h2 class="mt-4 text-section font-display text-mt-text">
+                    Integración de la facturación electrónica con tu ERP y tu software contable.
+                </h2>
+                <p class="mt-6 text-mt-text-2 text-base md:text-lg leading-relaxed">
+                    No tienes que cambiar de sistema para cumplirle a la DIAN. Integramos la facturación electrónica dentro de tu ERP, tu software contable, tu e-commerce o tu punto de venta: cuando registras una venta, el documento se emite, se valida ante la DIAN y el resultado vuelve a tu contabilidad, sin que nadie digite la misma factura dos veces.
+                </p>
+                <p class="mt-4 text-mt-text-2 text-base md:text-lg leading-relaxed">
+                    Conectamos por API en ambos sentidos con SIIGO y con el ERP que ya usas, para que la factura, el CUFE y el estado de cada documento queden sincronizados con tu operación.
+                </p>
+            </div>
+            <ul class="space-y-4 lg:pt-4" data-animate>
+                @foreach ([
+                    'Integración con tu ERP y tus sistemas contables (SIIGO y otros)',
+                    'Integrar la facturación electrónica de la DIAN en el software que ya usas',
+                    'Integración DIAN y ERP en ambos sentidos, por API',
+                    'La venta genera la factura y su estado vuelve a tu contabilidad',
+                ] as $item)
+                    <li class="flex items-start gap-3 rounded-2xl border border-mt-border bg-white p-5 text-mt-text">
+                        <span class="flex-shrink-0 w-6 h-6 mt-0.5 rounded-full bg-mt-accent-soft border border-mt-accent-line flex items-center justify-center">
+                            <svg class="w-3 h-3 text-mt-accent" aria-hidden="true" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="3"><path stroke-linecap="round" stroke-linejoin="round" d="M5 13l4 4L19 7"/></svg>
+                        </span>
+                        <span class="text-[15px] leading-relaxed">{{ $item }}</span>
+                    </li>
+                @endforeach
+            </ul>
         </div>
     </div>
 </section>

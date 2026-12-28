@@ -82,7 +82,7 @@
                 </h1>
 
                 <p class="mt-7 text-base md:text-lg text-mt-text-2 leading-relaxed" data-animate>
-                    Desarrollamos ERPs a la medida en Laravel que unifican inventario, ventas, compras, cartera, producción y contabilidad en una sola plataforma. Se integra con la facturación DIAN, con lo que ya usas, y escala contigo. No pagas licencias por usuario.
+                    Desarrollamos ERPs a la medida en Laravel que unifican inventario, ventas, compras, cartera, producción y contabilidad en una sola plataforma. Se integra con la <a href="{{ url('/software-facturacion-electronica-dian') }}" class="text-mt-accent underline underline-offset-2 hover:no-underline">facturación electrónica de la DIAN</a>, con lo que ya usas, y escala contigo. No pagas licencias por usuario.
                 </p>
 
                 <ul class="mt-9 space-y-3.5" data-animate>
