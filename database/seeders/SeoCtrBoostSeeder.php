@@ -41,9 +41,13 @@ class SeoCtrBoostSeeder extends Seeder
                 'Integrar Facturación Electrónica DIAN a tu Software 2026',
                 'Conecta la facturación electrónica DIAN a tu ERP, CRM o e-commerce y automatiza emisión, validación y PDF. Opciones, costos y un plan por fases.',
             ],
+            // 28-dic-2026 (P2, Cubo C): esta página rankea pág.1 con 0 clics para
+            // "saas a medida para pequeñas empresas" (pos 4,5) y "desarrollo de saas
+            // a medida" (pos 8,3). Title antes = "Cómo Crear un SaaS... para tu Nicho";
+            // ahora lidera con las consultas comerciales reales para subir el CTR.
             'como-crear-un-software-saas-a-medida-para-tu-nicho' => [
-                'Cómo Crear un SaaS a Medida para tu Nicho (Guía 2026)',
-                'El Micro-SaaS es la tendencia 2026. Paso a paso para crear tu software a medida, automatizar procesos y generar ingresos recurrentes en tu nicho.',
+                'SaaS a la Medida para Pequeñas Empresas: Guía 2026',
+                'Qué es y cómo funciona el desarrollo de un SaaS a la medida para una pequeña empresa o nicho, con costos reales. Guía 2026 con pasos y ejemplos.',
             ],
             'cuanto-cuesta-chatbot-ia-whatsapp' => [
                 '¿Cuánto Cuesta un Chatbot con IA para WhatsApp? 2026',
@@ -60,10 +64,12 @@ class SeoCtrBoostSeeder extends Seeder
 
             if (! $page) {
                 $this->command->warn("skip (no existe en esta BD): {$slug}");
+
                 continue;
             }
             if (! $page->seo) {
                 $this->command->warn("skip (sin registro seo): {$slug}");
+
                 continue;
             }
 
@@ -84,7 +90,7 @@ class SeoCtrBoostSeeder extends Seeder
             }
 
             $seo->save();
-            $this->command->info("OK {$slug} -> T:" . mb_strlen($title) . ' D:' . mb_strlen($desc));
+            $this->command->info("OK {$slug} -> T:".mb_strlen($title).' D:'.mb_strlen($desc));
         }
     }
 }
