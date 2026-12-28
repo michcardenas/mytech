@@ -12,15 +12,19 @@
 - **Stack principal:** Laravel, Vue.js, React, React Native (Expo), Node.js, Python, PostgreSQL, MySQL, Tailwind CSS, Inertia.js, Filament, Supabase, n8n, WhatsApp Business API, OpenAI, Anthropic Claude
 - **Diferenciadores:** Repositorio, dominio y accesos a nombre del cliente desde el día 1. Previews semanales en cada sprint. Sin lock-in, sin plantillas reutilizadas, código auditable.
 
-## Servicios
+## Servicios (páginas dedicadas)
 
-- [Desarrollo Web y Software a Medida](https://mytechsolutionsco.com/servicios): Sitios web corporativos, plataformas web personalizadas, sistemas de gestión interna. Para empresas que necesitan vender más, automatizar procesos y operar a escala.
-- [Aplicaciones SaaS Multi-Tenant](https://mytechsolutionsco.com/servicios): Productos SaaS con paneles de administración, facturación recurrente, autenticación y APIs.
-- [Apps Móviles iOS/Android](https://mytechsolutionsco.com/servicios): React Native con Expo, EAS Build, distribución en App Store y Google Play.
-- [Automatización con IA y WhatsApp Business API](https://mytechsolutionsco.com/servicios): Bots conversacionales para ventas y atención. Integraciones oficiales con la API de WhatsApp.
-- [Integraciones DIAN, Wompi, SIIGO](https://mytechsolutionsco.com/servicios): Facturación electrónica colombiana, pasarelas de pago, ERPs locales.
-- [SEO Técnico y GEO para AI Search](https://mytechsolutionsco.com/servicios): Core Web Vitals, schema markup, llms.txt, optimización para AI Overviews y ChatGPT.
-- [Cotizar proyecto](https://mytechsolutionsco.com/contacto): Cotización gratuita en 24h. WhatsApp directo o formulario.
+- [Software a la Medida: SaaS, ERP y CRM](https://mytechsolutionsco.com/software-a-la-medida): Plataformas SaaS multi-tenant, ERPs y CRMs a la medida en Laravel, hechos a la operación real de cada empresa. Desde ~USD 1.500 (MVP o panel), cotizado por fases; el código y los datos son del cliente.
+- [Software ERP a la Medida](https://mytechsolutionsco.com/software-erp-a-la-medida): ERP hecho a tu operación — inventario, facturación, órdenes, reportes y roles, sin pagar módulos que no usas. Desde ~USD 1.500.
+- [Software CRM a la Medida](https://mytechsolutionsco.com/software-crm-a-la-medida): CRM con pipeline, gestión de leads y ventas, al flujo real del equipo y no al revés. Desde ~USD 900.
+- [Facturación Electrónica DIAN + Integración con tu ERP](https://mytechsolutionsco.com/software-facturacion-electronica-dian): Software homologado por la DIAN (XML UBL 2.1, CUFE, documento soporte) integrado con el ERP, SIIGO o e-commerce del cliente. Desde ~USD 750.
+- [Desarrollo de Apps Móviles (iOS y Android)](https://mytechsolutionsco.com/desarrollo-de-apps-moviles): Apps con React Native y Expo (EAS Build), publicadas en App Store y Google Play. Desde ~USD 1.200.
+- [Integración de Sistemas y APIs](https://mytechsolutionsco.com/integracion-de-sistemas): Conectamos ERPs, pasarelas de pago, WhatsApp, DIAN y cualquier API para eliminar el trabajo manual entre sistemas. Desde ~USD 800.
+- [Automatización con IA para Empresas](https://mytechsolutionsco.com/automatizacion-ia-empresas): Automatización de correos, documentos y procesos repetitivos con IA (OpenAI, Claude, n8n).
+- [Chatbots con IA para WhatsApp](https://mytechsolutionsco.com/chatbots-ia-whatsapp): Bots que cobran, agendan y atienden clientes sobre la WhatsApp Business API oficial.
+- [Desarrollo de Tiendas Online (E-commerce)](https://mytechsolutionsco.com/desarrollo-ecommerce): Tiendas a la medida con pasarelas locales (Wompi, Nequi) y foco en conversión.
+- [Desarrollo de Software a la Medida en Bogotá](https://mytechsolutionsco.com/desarrollo-de-software-bogota): Equipo en Colombia, reuniones presenciales o remotas y cotización en pesos. Desde ~USD 1.500.
+- [Cotizar proyecto gratis](https://mytechsolutionsco.com/contacto): Cotización gratuita en 24 horas hábiles. WhatsApp directo o formulario.
 
 ## Casos en producción (destacados)
 
