@@ -17,6 +17,7 @@
         ['url' => url('/desarrollo-de-apps-moviles'),            'tag' => 'iOS · Android',       'title' => 'Apps móviles',                 'desc' => 'Una sola base de código para iPhone y Android, en las tiendas.', 'icon' => 'phone'],
         ['url' => url('/software-facturacion-electronica-dian'), 'tag' => 'DIAN · SIIGO',        'title' => 'Facturación electrónica DIAN', 'desc' => 'Homologada e integrada a tu operación, sin volver a digitar.', 'icon' => 'invoice'],
         ['url' => url('/integracion-de-sistemas'),               'tag' => 'APIs · Integración',  'title' => 'Integración de sistemas',      'desc' => 'Que tus plataformas hablen entre sí, sin copiar y pegar.', 'icon' => 'link'],
+        ['url' => url('/desarrollo-de-software-bogota'),          'tag' => 'Bogotá · Colombia',   'title' => 'Software a la medida en Bogotá', 'desc' => 'Equipo en Colombia, reuniones presenciales o remotas y cotización en pesos.', 'icon' => 'pin'],
     ];
 @endphp
 
